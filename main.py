@@ -24,6 +24,10 @@ def main():
     size = os.path.getsize(source)
     if size > MAX_BYTES:
         raise ValueError(f"entry picture is {size} bytes, over the 1 MiB gate")
+    with open(source, "rb") as f:
+        header = f.read(3)
+    if header[:2] != b"\xff\xd8":
+        raise ValueError("entry picture is not a JPEG")
 
     os.makedirs(os.path.dirname(dest) or ".", exist_ok=True)
     shutil.copyfile(source, dest)
